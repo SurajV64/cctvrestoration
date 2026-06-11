@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# Models
+*.pth
+*.pt
+*.caffemodel
+
+# Database
+*.db
+
+# Images
+*.jpg
+*.jpeg
+*.png
+
+# Videos
+*.mp4
+*.avi
+*.mov
+
+# Generated outputs
+restored*
+outputs/
+
+# IDE
+.vscode/
+.idea/

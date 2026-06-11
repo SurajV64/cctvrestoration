@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Users</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0e1628;
+      color: #ffffff;
+    }
+
+    .navbar {
+      background-color: #0b1320;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+
+    .navbar .logo {
+      color: #2aa4ff;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .container {
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #1a233a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #2a2f45;
+    }
+
+    th {
+      background-color: #1f2a40;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #263045;
+    }
+
+    .btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      color: white;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      th {
+        background-color: #1f2a40;
+        font-size: 1rem;
+      }
+
+      td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+      }
+
+      td::before {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        width: 45%;
+        white-space: nowrap;
+        font-weight: bold;
+      }
+
+      td:nth-of-type(1)::before { content: "ID"; }
+      td:nth-of-type(2)::before { content: "Name"; }
+      td:nth-of-type(3)::before { content: "Phone"; }
+      td:nth-of-type(4)::before { content: "Email"; }
+      td:nth-of-type(5)::before { content: "Address"; }
+      td:nth-of-type(6)::before { content: "Gender"; }
+      td:nth-of-type(7)::before { content: "Age"; }
+      td:nth-of-type(8)::before { content: "Crime"; }
+      td:nth-of-type(9)::before { content: "Actions"; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">AI Photo Restore</div>
+    <nav>
+{% if session.get('admin_id') %}
+      <a href="/">Home</a></li>
+      <a href="/cctv">Upload Image</a>
+	   <a href="/recolor">Gray Image</a>
+      <a href="/cctv1">Upload Video</a>
+      <a href="/add">Add Criminal</a>
+      <a href="/criminals">Criminal List</a>
+      
+	  <a href="/contact">Contact</a>
+      <a href="/about">About</a>
+      <a href="/logout">Logout</a>
+	  {% else %}
+<a href="/">Home</a></li>
+      <a href="/cctv">Upload Image</a>
+	   <a href="/recolor">Gray Image</a>
+      <a href="/cctv1">Upload Video</a>
+      
+	  <a href="/contact">Contact</a>
+      <a href="/about">About</a>
+      <a href="/login">Login</a>
+	  
+	  {% endif %} 
+    </nav>
+  </div>
+
+  <div class="container">
+    <h1>Manage Criminals</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Gender</th>
+          <th>Age</th>
+          <th>Crime</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in criminals %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.phone }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.address }}</td>
+        <td>{{ c.gender }}</td>
+        <td>{{ c.age }}</td>
+        <td>{{ c.crime }}</td>
+        <td>
+          <a href="{{ url_for('edit_criminal', id=c.id) }}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{{ url_for('delete_criminal', id=c.id) }}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+        <!-- Add more rows dynamically here -->
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
+

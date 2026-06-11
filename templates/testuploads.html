@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload - AI Photo Restore</title>
+  <link rel="stylesheet" href="static/style.css">
+  <style>
+  /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  z-index: 1000;
+}
+.navbar .logo {
+  font-weight: bold;
+  color: #38bdf8;
+  font-size: 1.2rem;
+}
+.navbar nav {
+  display: flex;
+  gap: 15px;
+}
+.navbar nav a {
+  text-decoration: none;
+  color: #f8fafc;
+  transition: color 0.3s;
+  font-size: 0.95rem;
+}
+.navbar nav a.active,
+.navbar nav a:hover {
+  color: #38bdf8;
+}
+
+/* Upload Section */
+.upload-hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+.upload-hero h1 {
+  font-size: 2rem;
+}
+.upload-hero .highlight {
+  color: #38bdf8;
+}
+.upload-hero p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+.upload-box {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 30px 20px;
+  margin: 20px auto;
+  max-width: 500px;
+}
+.upload-box p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+.upload-box .btn-primary {
+  background: #38bdf8;
+  border: none;
+  padding: 12px 20px;
+  margin: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+}
+.upload-box small {
+  display: block;
+  margin-top: 8px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Features Row */
+.features-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+.feature {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  flex: 1 1 120px;
+  text-align: center;
+}
+
+/* Steps */
+.steps {
+  margin-top: 40px;
+}
+.steps h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+.step-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.step {
+  background: #334155;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Gallery */
+.gallery {
+  padding: 40px 15px;
+  text-align: center;
+}
+.gallery h2 {
+  font-size: 1.6rem;
+}
+.gallery p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+.gallery-filter {
+  margin: 20px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-filter {
+  background: #334155;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.gallery-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+}
+.before-after {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.before, .after {
+  font-size: 0.7rem;
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-right: 4px;
+  font-weight: bold;
+}
+.before { background: #ef4444; color: #fff; }
+.after { background: #22c55e; color: #fff; }
+.thumb {
+  width: 100%;
+  height: 160px;
+  background: #334155;
+  border-radius: 8px;
+  margin: 40px 0 15px;
+}
+.gallery-card h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.gallery-card p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-download {
+  background: #38bdf8;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  flex: 1;
+  text-align: center;
+}
+.meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  flex: 1;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar nav {
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .features-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-row {
+    flex-direction: column;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .btn-download, .meta {
+    flex: none;
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">AI Photo Restore</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="upload.html" class="active">Upload</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <!-- Upload Section -->
+  <section class="upload-hero">
+    <h1>Restore & <span class="highlight">Deblur</span> Your Photos</h1>
+    <p>Upload damaged or blurred images. Choose AI restoration for old photos, or Deblur for CCTV/low-light frames.</p>
+
+    <div class="upload-box">
+      <p>Drag & drop your image<br>or click to browse files</p>
+      <button class="btn-primary">Choose File</button>
+      <small>Supports JPG, PNG, HEIC up to 20MB</small>
+    </div>
+
+    <div class="features-row">
+      <div class="feature">
+        <h3>High Quality</h3>
+        <p>Up to 4K resolution</p>
+      </div>
+      <div class="feature">
+        <h3>Fast Processing</h3>
+        <p>Under 2 minutes</p>
+      </div>
+      <div class="feature">
+        <h3>Secure & Private</h3>
+        <p>Never stored permanently</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h2>How It Works</h2>
+      <div class="step-row">
+        <div class="step">1. Upload</div>
+        <div class="step">2. Choose Task</div>
+        <div class="step">3. Enhance</div>
+        <div class="step">4. Download</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <h2>Restored Photo Gallery</h2>
+    <p>See the amazing transformations achieved with our AI photo restoration technology</p>
+
+    <div class="gallery-filter">
+      <button class="btn-filter">Filter</button>
+      <select>
+        <option>All Photos</option>
+        <option>Portraits</option>
+        <option>Architecture</option>
+        <option>Nature</option>
+      </select>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Card -->
+      <div class="gallery-card">
+        <div class="before-after">
+          <span class="before">Before</span>
+          <span class="after">After</span>
+        </div>
+        <div class="thumb"></div>
+        <h3>Family Portrait Restoration</h3>
+        <p>Enhanced family photograph from the 1970s</p>
+        <div class="card-footer">
+          <button class="btn-download">Download</button>
+          <span class="meta">2024-01-12 • ❤️ 35</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="before-after">
+          <span class="before">Before</span>
+          <span class="after">After</span>
+        </div>
+        <div class="thumb"></div>
+        <h3>Vintage Car Photo</h3>
+        <p>Restored classic car image with improved details</p>
+        <div class="card-footer">
+          <button class="btn-download">Download</button>
+          <span class="meta">2024-01-11 • ❤️ 53</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="before-after">
+          <span class="before">Before</span>
+          <span class="after">After</span>
+        </div>
+        <div class="thumb"></div>
+        <h3>Wedding Memories</h3>
+        <p>Restored wedding photo with enhanced clarity</p>
+        <div class="card-footer">
+          <button class="btn-download">Download</button>
+          <span class="meta">2024-01-10 • ❤️ 41</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

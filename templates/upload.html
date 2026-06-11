@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload - AI Photo Restore</title>
+  <link rel="stylesheet" href="static/style.css">
+  <style>
+  /* Upload Page */
+.upload {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.upload h1 span {
+  color: #60a5fa;
+}
+
+.upload-box {
+  background: #1e293b;
+  border: 2px dashed #334155;
+  border-radius: 10px;
+  padding: 30px;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.upload-box input[type="file"] {
+  display: none;
+}
+
+.upload-box label {
+  display: inline-block;
+  margin: 15px 0;
+}
+
+.file-info {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Features Row */
+.features-row {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.how-it-works {
+  margin-top: 50px;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.step span {
+  display: block;
+  background: #60a5fa;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  margin: 0 auto 10px;
+}
+
+/* Gallery */
+.filter-bar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.before-after {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.before {
+  background: #ef4444;
+  color: white;
+  font-size: 0.8rem;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+
+.after {
+  background: #22c55e;
+  color: white;
+  font-size: 0.8rem;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">AI Photo Restore</div>
+    <ul>
+      {% if session.get('admin_id') %}
+      <li><a href="/">Home</a></li>
+      <li><a href="/cctv">Upload Image</a></li>
+      <li><a href="/cctv1">Upload Video</a></li>
+      <li><a href="/add">Add Criminal</a></li>
+      <li><a href="/criminals">Criminal List</a></li>
+      
+	  <li><a href="/contact">Contact</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/logout">Logout</a></li>
+	  {% else %}
+<li><a href="/">Home</a></li>
+      <li><a href="/cctv">Upload Image</a></li>
+      <li><a href="/cctv1">Upload Video</a></li>
+      
+	  <li><a href="/contact">Contact</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/login">Login</a></li>
+	  
+	  {% endif %} 
+    </ul>
+  </nav>
+
+  <!-- Upload Section -->
+  <section class="upload container">
+    <h1>Restore & <span>Deblur</span> Your Photos</h1>
+    <p>Upload damaged or blurred images. Choose AI restoration for old photos, or Deblur for CCTV/low-light frames.</p>
+
+    <div class="upload-box">
+      <p><strong>Drag & drop your image</strong><br>or click to browse files</p>
+      <form action="/cctv" method="post" enctype="multipart/form-data">
+	  <input type="file" name="file" id="fileUpload">
+      <label for="fileUpload" class="btn btn-primary">Choose File</label>
+      <p class="file-info">Supports JPG, PNG, HEIC up to 20MB</p>
+	  <input type="submit" class="btn btn-primary" value="Restore Image">
+	  </form>
+    </div>
+	<div class="upload-box">
+      <p><strong>Restored Image</strong><br>Result Screen</p>
+      <p><strong>Input Image</strong></p>
+      <img src="/static/uploads/{{fname}}" width="350px">
+	  <p><strong>Restored Image</strong></p>
+      <img src="/static/restored_final.png" width="350px">
+    </div>
+
+    <!-- Features -->
+    <div class="features-row">
+      <div class="feature-card">
+        <h4>High Quality</h4>
+        <p>Up to 4K resolution</p>
+      </div>
+      <div class="feature-card">
+        <h4>Fast Processing</h4>
+        <p>Under 2 minutes</p>
+      </div>
+      <div class="feature-card">
+        <h4>Secure & Private</h4>
+        <p>Never stored permanently</p>
+      </div>
+      <div class="feature-card">
+        <h4>AI Powered</h4>
+        <p>Smart photo enhancement</p>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step"><span>1</span><p>Upload</p></div>
+        <div class="step"><span>2</span><p>Choose Task</p></div>
+        <div class="step"><span>3</span><p>Enhance</p></div>
+        <div class="step"><span>4</span><p>Download</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery container">
+    <h2>Restored Photo Gallery</h2>
+    <p>See the amazing transformations achieved with our AI photo restoration technology</p>
+    
+    <div class="filter-bar">
+      <button class="btn btn-secondary">Filter</button>
+      <select>
+        <option>All Photos</option>
+        <option>Portraits</option>
+        <option>Buildings</option>
+        <option>Memories</option>
+      </select>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="before-after">
+          <span class="before">Before</span>
+          <span class="after">After</span>
+        </div>
+        <h4>Family Portrait Restoration</h4>
+        <button class="btn btn-primary">Download</button>
+      </div>
+      <div class="gallery-item">
+        <div class="before-after">
+          <span class="before">Before</span>
+          <span class="after">After</span>
+        </div>
+        <h4>Vintage Car Photo</h4>
+        <button class="btn btn-primary">Download</button>
+      </div>
+      <div class="gallery-item">
+        <div class="before-after">
+          <span class="before">Before</span>
+          <span class="after">After</span>
+        </div>
+        <h4>Wedding Memories</h4>
+        <button class="btn btn-primary">Download</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 AI Photo Restore. All rights reserved.
+  </footer>
+</body>
+</html>

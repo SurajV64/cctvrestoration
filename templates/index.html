@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Photo Restore</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">AI Photo Restore</div>
+    <ul>
+	{% if session.get('admin_id') %}
+      <li><a href="/">Home</a></li>
+      <li><a href="/cctv">Upload Image</a></li>
+	        <li><a href="/recolor">Gray Image</a></li>
+      <li><a href="/cctv1">Upload Video</a></li>
+      <li><a href="/add">Add Criminal</a></li>
+      <li><a href="/criminals">Criminal List</a></li>
+      
+	  <li><a href="/contact">Contact</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/logout">Logout</a></li>
+	  {% else %}
+<li><a href="/">Home</a></li>
+      <li><a href="/cctv">Upload Image</a></li>
+      <li><a href="/recolor">Gray Image</a></li>
+      <li><a href="/cctv1">Upload Video</a></li>
+      
+	  <li><a href="/contact">Contact</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/login">Login</a></li>
+	  
+	  {% endif %}
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Restore Your Photos with <span>AI Magic</span></h1>
+    <p>Transform old, damaged, or low-quality photos into stunning, high-resolution images using cutting-edge artificial intelligence technology.</p>
+    <a  href="/cctv" class="btn btn-primary">Start Restoring</a>
+    <a href="/cctv" class="btn btn-secondary">View Gallery</a>
+  </section>
+
+  <!-- Features -->
+  <section class="container">
+    <div class="features">
+      <div class="feature-card">
+        <h3>AI-Powered Restoration</h3>
+        <p>State-of-the-art machine learning algorithms that understand photo damage and restore images intelligently.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Lightning Fast</h3>
+        <p>Get your restored photos in minutes, not hours. Our optimized AI processes images quickly and efficiently.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Privacy First</h3>
+        <p>Your photos are processed securely and never stored permanently. We respect your privacy and data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 AI Photo Restore. All rights reserved.
+  </footer>
+</body>
+</html>
